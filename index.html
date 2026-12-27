@@ -88,21 +88,89 @@ ul li a.active {
 </style>
   </head>
 <body>
+<!-- Self-Contained Header Bar with Inline CSS & Dropdown Menus -->
+<header style="position: sticky; top: 0; z-index: 1000; width: 100%; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #e5e5ea; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; box-sizing: border-box;">
+  <nav style="max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;">
+    
+    <!-- Brand / Logo -->
+    <a href="#" style="font-size: 18px; font-weight: 600; color: #1d1d1f; text-decoration: none; letter-spacing: -0.02em;">
+      Brand
+    </a>
 
-<center><h1>The Broken Network</h1>></center>
-<ul>
-  <li><a class="active" href="#home">Home</a></li>
-  <li><button class="dropbtn">Dropdown Menu</button>
-    <div class="dropdown-content">
-      <a href="#">Link 1</a>
-      <a href="#">Link 2</a>
-      <a href="#">Link 3</a>
-    </div></li>
-  <li><a href="#contact">AP</a></li>
-  <li><a href="#about">Contact</a></li>
-</ul>
+    <!-- Navigation Links & Dropdowns -->
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px;">
+      
+      <!-- Standard Link -->
+      <li>
+        <a href="#overview" style="display: inline-block; padding: 8px 12px; font-size: 14px; font-weight: 500; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+          Overview
+        </a>
+      </li>
+
+      <!-- Dropdown 1 -->
+      <li style="position: relative;" onmouseenter="this.querySelector('ul').style.display='block'" onmouseleave="this.querySelector('ul').style.display='none'">
+        <button type="button" onclick="var m=this.nextElementSibling; m.style.display=(m.style.display==='block'?'none':'block');" style="background: transparent; border: none; padding: 8px 12px; font-size: 14px; font-weight: 500; color: #1d1d1f; font-family: inherit; cursor: pointer; border-radius: 8px; display: flex; align-items: center; gap: 4px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+          Products <span style="font-size: 10px; color: #86868b;">&#9662;</span>
+        </button>
+        
+        <ul style="display: none; position: absolute; top: 100%; left: 0; min-width: 190px; margin: 4px 0 0 0; padding: 6px; list-style: none; background-color: #ffffff; border: 1px solid #e5e5ea; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); z-index: 1001;">
+          <li>
+            <a href="#hardware" style="display: block; padding: 8px 12px; font-size: 13px; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Hardware
+            </a>
+          </li>
+          <li>
+            <a href="#software" style="display: block; padding: 8px 12px; font-size: 13px; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Software
+            </a>
+          </li>
+          <li style="height: 1px; background-color: #e5e5ea; margin: 4px 8px;"></li>
+          <li>
+            <a href="#open-source" style="display: block; padding: 8px 12px; font-size: 13px; color: #0066cc; font-weight: 500; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Open Source Releases
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Dropdown 2 -->
+      <li style="position: relative;" onmouseenter="this.querySelector('ul').style.display='block'" onmouseleave="this.querySelector('ul').style.display='none'">
+        <button type="button" onclick="var m=this.nextElementSibling; m.style.display=(m.style.display==='block'?'none':'block');" style="background: transparent; border: none; padding: 8px 12px; font-size: 14px; font-weight: 500; color: #1d1d1f; font-family: inherit; cursor: pointer; border-radius: 8px; display: flex; align-items: center; gap: 4px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+          Resources <span style="font-size: 10px; color: #86868b;">&#9662;</span>
+        </button>
+        
+        <ul style="display: none; position: absolute; top: 100%; right: 0; min-width: 190px; margin: 4px 0 0 0; padding: 6px; list-style: none; background-color: #ffffff; border: 1px solid #e5e5ea; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); z-index: 1001;">
+          <li>
+            <a href="#docs" style="display: block; padding: 8px 12px; font-size: 13px; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Documentation
+            </a>
+          </li>
+          <li>
+            <a href="#specs" style="display: block; padding: 8px 12px; font-size: 13px; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Architecture Specs
+            </a>
+          </li>
+          <li>
+            <a href="#community" style="display: block; padding: 8px 12px; font-size: 13px; color: #1d1d1f; text-decoration: none; border-radius: 8px;" onmouseover="this.style.backgroundColor='#f5f5f7'" onmouseout="this.style.backgroundColor='transparent'">
+              Community
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Primary Action Button -->
+      <li style="margin-left: 8px;">
+        <a href="#get-started" style="display: inline-block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #ffffff; background-color: #0071e3; text-decoration: none; border-radius: 980px;" onmouseover="this.style.backgroundColor='#0077ed'" onmouseout="this.style.backgroundColor='#0071e3'">
+          Get Started
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+</header>
+
   
-<p>My first paragraph.</p>
+<p>WElcome</p>
 
 </body>
 </html>
